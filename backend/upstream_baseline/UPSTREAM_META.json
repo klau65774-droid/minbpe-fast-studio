@@ -1,0 +1,7 @@
+{
+  "upstream_repo": "https://github.com/karpathy/minbpe",
+  "commit_sha": "1acefe89412b20245db5a22d2a02001e547dc602",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2024 Andrej",
+  "notes": "Verbatim unmodified snapshot of minbpe/, tests/, LICENSE, and requirements.txt preserved for bit-exact parity comparison and upstream baseline tests."
+}

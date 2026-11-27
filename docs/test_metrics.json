@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.1.0",
+  "overall_pass": true,
+  "input_provenance": {
+    "tinyshakespeare.txt": {
+      "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "bytes": 1115394
+    },
+    "requests_models.py": {
+      "sha256": "a3351c3c12a86bf5ed211533875350bc4791e9327a685f8c19ba54343e471e26",
+      "bytes": 41462
+    },
+    "requests_sessions.py": {
+      "sha256": "3d2089736ced93b2b405624a943f866d22652b17df06a85eb010f86272fc3e7d",
+      "bytes": 34072
+    },
+    "unicode_emoji_test.txt": {
+      "sha256": "8f3735cda1f92a779d78af67cf86066bb1f07143dc22f2ac29394d9bc57ab21a",
+      "bytes": 671655
+    },
+    "poet_tang_0.json": {
+      "sha256": "4f88f429938082523cdc72a1612bd7a7c3e3f7a33f8192c61ae51340efc3c92d",
+      "bytes": 408405
+    }
+  },
+  "tier_1a_train_parity_and_speedup": {
+    "tinyshakespeare_60kb_v360": {
+      "corpus_bytes": 60000,
+      "vocab_size": 360,
+      "merges_count": 104,
+      "upstream_ms": 1510.977,
+      "enhanced_ms": 21.102,
+      "speedup_x": 71.6,
+      "merges_exact_equal": true,
+      "vocab_exact_equal": true
+    },
+    "requests_models_41kb_v340": {
+      "corpus_bytes": 41462,
+      "vocab_size": 340,
+      "merges_count": 84,
+      "upstream_ms": 905.991,
+      "enhanced_ms": 33.067,
+      "speedup_x": 27.4,
+      "merges_exact_equal": true,
+      "vocab_exact_equal": true
+    }
+  },
+  "tier_1b_encode_parity_and_cache": {
+    "tinyshakespeare_full_bytes": 1115394,
+    "tinyshakespeare_tokens": 301829,
+    "tinyshakespeare_cl100k_exact_equal": true,
+    "tinyshakespeare_encode_ms": 1520.63,
+    "tinyshakespeare_throughput_kb_s": 716.3,
+    "lru_cache_hits": 247940,
+    "lru_cache_hit_rate_pct": 94.2,
+    "requests_sessions_exact_upstream": true,
+    "requests_sessions_upstream_ms": 155.66,
+    "requests_sessions_enhanced_ms": 57.98,
+    "requests_sessions_speedup_x": 2.68
+  },
+  "tier_2_streaming_utf8_multibyte": {
+    "unicode_emoji_tokens": 6834,
+    "unicode_emoji_upstream_fffd": 931,
+    "unicode_emoji_enhanced_fffd": 0,
+    "unicode_emoji_roundtrip_exact": true,
+    "tang_poetry_tokens": 25707,
+    "tang_poetry_upstream_fffd": 13839,
+    "tang_poetry_enhanced_fffd": 0,
+    "tang_poetry_roundtrip_exact": true
+  },
+  "tier_3_security_and_serialization": {
+    "python_minus_o_guard_pass": true,
+    "gpt4_special_token_decode_pass": true,
+    "gpt4_save_load_roundtrip_pass": true,
+    "prefix_shadow_detected": true,
+    "longest_prefix_selected": true,
+    "adversarial_64kb_ws_blocked": true,
+    "adversarial_64kb_ws_latency_ms": 7.0414,
+    "ordinary_64kib_ws_encoded": true,
+    "ordinary_64kib_ws_latency_ms": 50.9742
+  },
+  "ci_regression_gate": {
+    "train_bit_exact_and_faster": true,
+    "cl100k_1mb_bit_exact_and_cached": true,
+    "streaming_utf8_zero_fffd": true,
+    "security_and_serialization_hardened": true
+  }
+}

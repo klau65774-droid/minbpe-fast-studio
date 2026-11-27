@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "minbpe-fast-studio"
+version = "0.1.0"
+description = "Heap-based BPE training and encoding, byte-buffered UTF-8 decoding, and a tokenizer workbench built on karpathy/minbpe"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn>=0.32.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "regex>=2024.9.11",
+    "tiktoken>=0.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.4",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.28.1",
+    "ruff>=0.8.0",
+    "mypy>=1.15.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["minbpe_studio"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"upstream_baseline/LICENSE" = "upstream_baseline/LICENSE"
+"upstream_baseline/UPSTREAM_META.json" = "upstream_baseline/UPSTREAM_META.json"
+"upstream_baseline/minbpe/__init__.py" = "upstream_baseline/minbpe/__init__.py"
+"upstream_baseline/minbpe/base.py" = "upstream_baseline/minbpe/base.py"
+"upstream_baseline/minbpe/basic.py" = "upstream_baseline/minbpe/basic.py"
+"upstream_baseline/minbpe/gpt4.py" = "upstream_baseline/minbpe/gpt4.py"
+"upstream_baseline/minbpe/regex.py" = "upstream_baseline/minbpe/regex.py"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+mypy_path = ["backend", "."]
+packages = ["minbpe_studio"]
+
+[[tool.mypy.overrides]]
+module = ["upstream_baseline.minbpe", "upstream_baseline.minbpe.*", "regex", "tiktoken", "tiktoken.*"]
+follow_imports = "skip"
+ignore_missing_imports = true

@@ -1,0 +1,1224 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "minbpe-fast-studio",
+    "description": "BPE training, UTF-8 streaming, and special-token inspection built on minbpe.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/meta": {
+      "get": {
+        "summary": "Meta",
+        "operationId": "meta_api_v1_meta_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetaResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/presets": {
+      "get": {
+        "summary": "Presets",
+        "operationId": "presets_api_v1_presets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresetsResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tokenize": {
+      "post": {
+        "summary": "Tokenize",
+        "operationId": "tokenize_api_v1_tokenize_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenizeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenizeResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Input exceeds a byte limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stream-decode": {
+      "post": {
+        "summary": "Stream Decode",
+        "operationId": "stream_decode_api_v1_stream_decode_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StreamDecodeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StreamDecodeResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Input exceeds a byte limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/train-compare": {
+      "post": {
+        "summary": "Train Compare",
+        "operationId": "train_compare_api_v1_train_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainCompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrainCompareResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Input exceeds a byte limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/security/check": {
+      "post": {
+        "summary": "Security Check",
+        "operationId": "security_check_api_v1_security_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SecurityCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecurityCheckResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Input exceeds a byte limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/benchmarks": {
+      "get": {
+        "summary": "Benchmarks",
+        "operationId": "benchmarks_api_v1_benchmarks_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarksResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BenchmarksResponse": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metrics"
+          }
+        },
+        "type": "object",
+        "required": [
+          "available"
+        ],
+        "title": "BenchmarksResponse",
+        "description": "External sealed benchmark response."
+      },
+      "ErrorResponse": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "error_code": {
+            "type": "string",
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail",
+          "error_code"
+        ],
+        "title": "ErrorResponse",
+        "description": "Uniform structured JSON error payload."
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "upstream_repo": {
+            "type": "string",
+            "title": "Upstream Repo"
+          },
+          "upstream_commit_sha": {
+            "type": "string",
+            "title": "Upstream Commit Sha"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "upstream_repo",
+          "upstream_commit_sha"
+        ],
+        "title": "HealthResponse",
+        "description": "Health endpoint payload."
+      },
+      "MergeStepRecord": {
+        "properties": {
+          "merge_index": {
+            "type": "integer",
+            "title": "Merge Index"
+          },
+          "pair_left": {
+            "type": "integer",
+            "title": "Pair Left"
+          },
+          "pair_right": {
+            "type": "integer",
+            "title": "Pair Right"
+          },
+          "new_id": {
+            "type": "integer",
+            "title": "New Id"
+          },
+          "merged_preview": {
+            "type": "string",
+            "title": "Merged Preview"
+          }
+        },
+        "type": "object",
+        "required": [
+          "merge_index",
+          "pair_left",
+          "pair_right",
+          "new_id",
+          "merged_preview"
+        ],
+        "title": "MergeStepRecord",
+        "description": "Learned BPE merge entry."
+      },
+      "MetaResponse": {
+        "properties": {
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "upstream_repo": {
+            "type": "string",
+            "title": "Upstream Repo"
+          },
+          "upstream_commit_sha": {
+            "type": "string",
+            "title": "Upstream Commit Sha"
+          },
+          "max_input_bytes": {
+            "type": "integer",
+            "title": "Max Input Bytes"
+          },
+          "chunk_cache_size": {
+            "type": "integer",
+            "title": "Chunk Cache Size"
+          },
+          "encoders": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Encoders"
+          }
+        },
+        "type": "object",
+        "required": [
+          "service",
+          "version",
+          "upstream_repo",
+          "upstream_commit_sha",
+          "max_input_bytes",
+          "chunk_cache_size",
+          "encoders"
+        ],
+        "title": "MetaResponse",
+        "description": "Gateway metadata payload."
+      },
+      "PresetSampleModel": {
+        "properties": {
+          "preset_id": {
+            "type": "string",
+            "title": "Preset Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "tagline": {
+            "type": "string",
+            "title": "Tagline"
+          },
+          "tokenizer_mode": {
+            "type": "string",
+            "title": "Tokenizer Mode"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "preset_id",
+          "label",
+          "tagline",
+          "tokenizer_mode",
+          "text"
+        ],
+        "title": "PresetSampleModel",
+        "description": "Single curated starter preset."
+      },
+      "PresetsResponse": {
+        "properties": {
+          "presets": {
+            "items": {
+              "$ref": "#/components/schemas/PresetSampleModel"
+            },
+            "type": "array",
+            "title": "Presets"
+          }
+        },
+        "type": "object",
+        "required": [
+          "presets"
+        ],
+        "title": "PresetsResponse",
+        "description": "Presets list wrapper."
+      },
+      "SecurityCheckRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Input text, measured against the configured UTF-8 byte limit."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "none_raise",
+              "none",
+              "all"
+            ],
+            "title": "Mode",
+            "default": "none_raise"
+          },
+          "custom_specials": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "minLength": 1
+                },
+                "type": "array",
+                "maxItems": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Specials"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "SecurityCheckRequest",
+        "description": "Security diagnostics payload."
+      },
+      "SecurityCheckResponse": {
+        "properties": {
+          "allowed": {
+            "type": "boolean",
+            "title": "Allowed"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "detected_specials": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Detected Specials"
+          },
+          "prefix_shadow_pairs": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Prefix Shadow Pairs"
+          },
+          "canonical_token_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Canonical Token Ids"
+          },
+          "whitespace_run_max": {
+            "type": "integer",
+            "title": "Whitespace Run Max"
+          },
+          "elapsed_ms": {
+            "type": "number",
+            "title": "Elapsed Ms"
+          },
+          "python_o_safe": {
+            "type": "boolean",
+            "title": "Python O Safe"
+          }
+        },
+        "type": "object",
+        "required": [
+          "allowed",
+          "error_code",
+          "detail",
+          "detected_specials",
+          "prefix_shadow_pairs",
+          "canonical_token_ids",
+          "whitespace_run_max",
+          "elapsed_ms",
+          "python_o_safe"
+        ],
+        "title": "SecurityCheckResponse",
+        "description": "Security diagnostics outcome."
+      },
+      "StreamDecodeRequest": {
+        "properties": {
+          "token_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array",
+                "maxItems": 10000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Token Ids"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text",
+            "description": "Use exactly one of text or token_ids."
+          },
+          "tokenizer_mode": {
+            "type": "string",
+            "enum": [
+              "gpt4_cl100k",
+              "fast_bpe_sample",
+              "basic_byte"
+            ],
+            "title": "Tokenizer Mode",
+            "default": "gpt4_cl100k"
+          },
+          "allowed_special": {
+            "type": "string",
+            "enum": [
+              "none_raise",
+              "none",
+              "all"
+            ],
+            "title": "Allowed Special",
+            "default": "none_raise"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "StreamDecodeRequest",
+        "description": "Streaming UTF-8 decode comparison payload."
+      },
+      "StreamDecodeResponse": {
+        "properties": {
+          "total_tokens": {
+            "type": "integer",
+            "title": "Total Tokens"
+          },
+          "final_text": {
+            "type": "string",
+            "title": "Final Text"
+          },
+          "flush_text": {
+            "type": "string",
+            "title": "Flush Text",
+            "description": "Text emitted when the UTF-8 stream ends."
+          },
+          "upstream_fffd_count": {
+            "type": "integer",
+            "title": "Upstream Fffd Count"
+          },
+          "enhanced_fffd_count": {
+            "type": "integer",
+            "title": "Enhanced Fffd Count"
+          },
+          "roundtrip_exact": {
+            "type": "boolean",
+            "title": "Roundtrip Exact"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/StreamDecodeStepModel"
+            },
+            "type": "array",
+            "title": "Steps",
+            "description": "Preview of the first 120 tokens."
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_tokens",
+          "final_text",
+          "flush_text",
+          "upstream_fffd_count",
+          "enhanced_fffd_count",
+          "roundtrip_exact",
+          "steps"
+        ],
+        "title": "StreamDecodeResponse",
+        "description": "Streaming decode comparison summary."
+      },
+      "StreamDecodeStepModel": {
+        "properties": {
+          "step_index": {
+            "type": "integer",
+            "title": "Step Index"
+          },
+          "token_id": {
+            "type": "integer",
+            "title": "Token Id"
+          },
+          "raw_hex": {
+            "type": "string",
+            "title": "Raw Hex"
+          },
+          "upstream_chunk": {
+            "type": "string",
+            "title": "Upstream Chunk"
+          },
+          "upstream_has_fffd": {
+            "type": "boolean",
+            "title": "Upstream Has Fffd"
+          },
+          "upstream_fffd_count": {
+            "type": "integer",
+            "title": "Upstream Fffd Count"
+          },
+          "enhanced_chunk": {
+            "type": "string",
+            "title": "Enhanced Chunk"
+          },
+          "enhanced_fffd_count": {
+            "type": "integer",
+            "title": "Enhanced Fffd Count"
+          },
+          "pending_bytes_hex": {
+            "type": "string",
+            "title": "Pending Bytes Hex"
+          },
+          "pending_byte_count": {
+            "type": "integer",
+            "title": "Pending Byte Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "step_index",
+          "token_id",
+          "raw_hex",
+          "upstream_chunk",
+          "upstream_has_fffd",
+          "upstream_fffd_count",
+          "enhanced_chunk",
+          "enhanced_fffd_count",
+          "pending_bytes_hex",
+          "pending_byte_count"
+        ],
+        "title": "StreamDecodeStepModel",
+        "description": "Single decode step comparing naive vs byte-buffered UTF-8 decoding."
+      },
+      "TokenSpanRecord": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "token_id": {
+            "type": "integer",
+            "title": "Token Id"
+          },
+          "byte_start": {
+            "type": "integer",
+            "title": "Byte Start"
+          },
+          "byte_end": {
+            "type": "integer",
+            "title": "Byte End"
+          },
+          "char_start": {
+            "type": "integer",
+            "title": "Char Start"
+          },
+          "char_end": {
+            "type": "integer",
+            "title": "Char End"
+          },
+          "display_text": {
+            "type": "string",
+            "title": "Display Text"
+          },
+          "utf8_hex": {
+            "type": "string",
+            "title": "Utf8 Hex"
+          },
+          "is_special": {
+            "type": "boolean",
+            "title": "Is Special"
+          },
+          "is_multibyte_split": {
+            "type": "boolean",
+            "title": "Is Multibyte Split"
+          },
+          "color_bucket": {
+            "type": "integer",
+            "title": "Color Bucket"
+          }
+        },
+        "type": "object",
+        "required": [
+          "index",
+          "token_id",
+          "byte_start",
+          "byte_end",
+          "char_start",
+          "char_end",
+          "display_text",
+          "utf8_hex",
+          "is_special",
+          "is_multibyte_split",
+          "color_bucket"
+        ],
+        "title": "TokenSpanRecord",
+        "description": "Detailed BPE token span record."
+      },
+      "TokenizeRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Input text, measured against the configured UTF-8 byte limit."
+          },
+          "tokenizer_mode": {
+            "type": "string",
+            "enum": [
+              "gpt4_cl100k",
+              "fast_bpe_sample",
+              "basic_byte"
+            ],
+            "title": "Tokenizer Mode",
+            "default": "gpt4_cl100k"
+          },
+          "allowed_special": {
+            "type": "string",
+            "enum": [
+              "none_raise",
+              "none",
+              "all"
+            ],
+            "title": "Allowed Special",
+            "default": "none_raise"
+          },
+          "verify_upstream_parity": {
+            "type": "boolean",
+            "title": "Verify Upstream Parity",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "TokenizeRequest",
+        "description": "Tokenize request payload."
+      },
+      "TokenizeResponse": {
+        "properties": {
+          "tokenizer_mode": {
+            "type": "string",
+            "title": "Tokenizer Mode"
+          },
+          "token_count": {
+            "type": "integer",
+            "title": "Token Count"
+          },
+          "byte_count": {
+            "type": "integer",
+            "title": "Byte Count"
+          },
+          "char_count": {
+            "type": "integer",
+            "title": "Char Count"
+          },
+          "compression_ratio": {
+            "type": "number",
+            "title": "Compression Ratio"
+          },
+          "elapsed_ms": {
+            "type": "number",
+            "title": "Elapsed Ms"
+          },
+          "cache_hits": {
+            "type": "integer",
+            "title": "Cache Hits"
+          },
+          "cache_misses": {
+            "type": "integer",
+            "title": "Cache Misses"
+          },
+          "upstream_parity": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upstream Parity"
+          },
+          "decoded_exact_match": {
+            "type": "boolean",
+            "title": "Decoded Exact Match"
+          },
+          "tokens": {
+            "items": {
+              "$ref": "#/components/schemas/TokenSpanRecord"
+            },
+            "type": "array",
+            "title": "Tokens"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tokenizer_mode",
+          "token_count",
+          "byte_count",
+          "char_count",
+          "compression_ratio",
+          "elapsed_ms",
+          "cache_hits",
+          "cache_misses",
+          "upstream_parity",
+          "decoded_exact_match",
+          "tokens"
+        ],
+        "title": "TokenizeResponse",
+        "description": "Tokenization result with spans and telemetry."
+      },
+      "TrainCompareRequest": {
+        "properties": {
+          "corpus": {
+            "type": "string",
+            "minLength": 8,
+            "title": "Corpus",
+            "description": "Training text up to 120,000 UTF-8 bytes."
+          },
+          "vocab_size": {
+            "type": "integer",
+            "maximum": 1024.0,
+            "minimum": 257.0,
+            "title": "Vocab Size",
+            "default": 280
+          },
+          "tokenizer_kind": {
+            "type": "string",
+            "enum": [
+              "regex",
+              "basic"
+            ],
+            "title": "Tokenizer Kind",
+            "default": "regex"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "corpus"
+        ],
+        "title": "TrainCompareRequest",
+        "description": "BPE training duel payload."
+      },
+      "TrainCompareResponse": {
+        "properties": {
+          "vocab_size": {
+            "type": "integer",
+            "title": "Vocab Size"
+          },
+          "merges_count": {
+            "type": "integer",
+            "title": "Merges Count"
+          },
+          "corpus_chars": {
+            "type": "integer",
+            "title": "Corpus Chars"
+          },
+          "corpus_bytes": {
+            "type": "integer",
+            "title": "Corpus Bytes"
+          },
+          "upstream_ms": {
+            "type": "number",
+            "title": "Upstream Ms"
+          },
+          "enhanced_ms": {
+            "type": "number",
+            "title": "Enhanced Ms"
+          },
+          "speedup_x": {
+            "type": "number",
+            "title": "Speedup X"
+          },
+          "merges_exact_equal": {
+            "type": "boolean",
+            "title": "Merges Exact Equal"
+          },
+          "vocab_exact_equal": {
+            "type": "boolean",
+            "title": "Vocab Exact Equal"
+          },
+          "sample_merges": {
+            "items": {
+              "$ref": "#/components/schemas/MergeStepRecord"
+            },
+            "type": "array",
+            "title": "Sample Merges"
+          }
+        },
+        "type": "object",
+        "required": [
+          "vocab_size",
+          "merges_count",
+          "corpus_chars",
+          "corpus_bytes",
+          "upstream_ms",
+          "enhanced_ms",
+          "speedup_x",
+          "merges_exact_equal",
+          "vocab_exact_equal",
+          "sample_merges"
+        ],
+        "title": "TrainCompareResponse",
+        "description": "BPE training duel outcome."
+      },
+      "ValidationErrorResponse": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationIssue"
+            },
+            "type": "array",
+            "title": "Detail"
+          },
+          "error_code": {
+            "type": "string",
+            "const": "VALIDATION_ERROR",
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail",
+          "error_code"
+        ],
+        "title": "ValidationErrorResponse",
+        "description": "Validation error envelope."
+      },
+      "ValidationIssue": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Loc"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Msg"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "type",
+          "msg"
+        ],
+        "title": "ValidationIssue",
+        "description": "Validation feedback with a safe field path."
+      }
+    }
+  }
+}

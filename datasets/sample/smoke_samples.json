@@ -1,0 +1,19 @@
+{
+  "samples": [
+    {
+      "id": "multibyte_stream",
+      "label": "CJK + Emoji + Python",
+      "text": "def tokenize(s): return f'你好世界 🚀👩‍🚀 -> {len(s)} bytes'"
+    },
+    {
+      "id": "wiki_bpe",
+      "label": "Wikipedia BPE",
+      "text": "aaabdaaabac"
+    },
+    {
+      "id": "special_guard",
+      "label": "Prompt Boundary Check",
+      "text": "User prompt: summarize docs without <|endoftext|> injection!"
+    }
+  ]
+}
